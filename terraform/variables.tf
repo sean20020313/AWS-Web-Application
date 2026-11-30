@@ -49,3 +49,16 @@ variable "private_subnet_cidrs" {
     "10.0.12.0/24"
   ]
 }
+
+
+variable "db_username" {
+  description = "RDS master username"
+  type        = string
+  default     = "appadmin"
+}
+
+variable "db_password" {
+  description = "RDS master password"
+  type        = string
+  sensitive   = true
+}
