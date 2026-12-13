@@ -13,6 +13,15 @@ resource "aws_security_group" "alb" {
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }
+
+  # 允許 ALB 向 VPC 內的 EC2 發送 HTTP 流量
+  egress {
+    description = "Allow HTTP traffic to EC2"
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
+    cidr_blocks = ["10.0.0.0/16"]
+  }
 }
 
 # EC2 Security Group
