@@ -19,3 +19,19 @@ output "private_subnet_ids" {
     aws_subnet.private_b.id
   ]
 }
+
+
+output "rds_endpoint" {
+  description = "RDS database endpoint"
+  value       = aws_db_instance.main.endpoint
+}
+
+output "rds_address" {
+  description = "RDS database hostname"
+  value       = aws_db_instance.main.address
+}
+
+output "rds_port" {
+  description = "RDS database port"
+  value       = aws_db_instance.main.port
+}
