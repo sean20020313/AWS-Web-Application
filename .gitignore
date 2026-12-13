@@ -23,3 +23,11 @@ override.tf.json
 
 # macOS
 .DS_Store
+
+# Terraform crash files
+crash.log
+crash.*.log
+
+# Terraform CLI configuration
+.terraformrc
+terraform.rc
