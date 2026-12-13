@@ -79,5 +79,45 @@ resource "aws_cloudwatch_metric_alarm" "rds_cpu" {
   }
 }
 
+# 建立 RDS 資料庫連線數的 CloudWatch 警報
+resource "aws_cloudwatch_metric_alarm" "rds_connections" {
+  alarm_name        = "${var.project_name}-rds-high-connections"
+  alarm_description = "Alert when RDS database connections are too high"
+
+  # 指定要監控的 AWS 服務
+  namespace = "AWS/RDS"
+
+  # 指定資料庫連線數指標
+  metric_name = "DatabaseConnections"
+
+  # 使用最大值，捕捉統計期間內的連線高峰
+  statistic = "Maximum"
+
+  # 每 300 秒（5 分鐘）統計一次
+  period = 300
+
+  # 評估一個統計區間
+  evaluation_periods = 1
+
+  # 範例門檻：連線數達到或超過 30 時觸發警報
+  threshold = 30
+
+  # 設定比較條件：大於或等於門檻值
+  comparison_operator = "GreaterThanOrEqualToThreshold"
+
+  # 指定要監控的 RDS 資料庫
+  dimensions = {
+    DBInstanceIdentifier = aws_db_instance.main.id
+  }
+
+  # 當沒有監控資料時，將狀態視為資料不足
+  treat_missing_data = "missing"
+
+  tags = {
+    Name        = "${var.project_name}-rds-connections-alarm"
+    Environment = var.environment
+  }
+}
+
 
 

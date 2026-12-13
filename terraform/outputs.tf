@@ -35,3 +35,9 @@ output "rds_port" {
   description = "RDS database port"
   value       = aws_db_instance.main.port
 }
+
+# 顯示 ALB 的 DNS 網址
+output "alb_dns_name" {
+  description = "Application Load Balancer DNS name"
+  value       = aws_lb.main.dns_name
+}
